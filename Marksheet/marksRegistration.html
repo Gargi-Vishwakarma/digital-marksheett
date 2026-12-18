@@ -1,0 +1,215 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Register</title>
+	<link rel="stylesheet" href="loginPage.css">
+</head>
+<body>
+	
+    <div class="wrapper">
+
+    <div class="page-title">Mark's Details</div>
+
+	<div class="card">
+
+		<h2 >Enter your marks below</h2>
+        
+        <div class="form-group">
+			<label>Hindi</label>
+			<input type="text" id="hindi" placeholder="Enter your marks">
+		</div>
+
+		<div class="form-group">
+			<label>English</label>
+			<input type="text" id="father" placeholder="Enter your marks">
+		</div>
+
+		<div class="form-group">
+			<label>Maths</label>
+			<input type="text" id="mother" placeholder="Enter your marks">
+		</div>
+
+		<div class="form-group">
+			<label>Physics</label>
+			<input type="text" id="class" placeholder="Enter your marks">
+		</div>
+
+		<div class="form-group">
+			<label>Chemistry</label>
+			<input type="text" id="enrollment" placeholder="Enter your marks">
+		</div>
+
+		<div class="form-group">
+			<label>Computer</label>
+			<input type="text" id="rollnumber" placeholder="Enter your marks">
+		</div>
+
+		<div>
+			<button onclick="registerUser()" class="btn" >Register</button>
+		</div>
+	</div>
+
+	</div>
+
+	<Script>
+		function registerUser(){
+
+			const name = document.getElementById('fullname').value;
+			const father = document.getElementById('father').value;
+			const mother = document.getElementById('mother').value;
+			const classs = document.getElementById('class').value;
+			const enrollment = document.getElementById('enrollment').value;
+			const roll = document.getElementById('rollnumber').value;
+			const dob = document.getElementById('dob').value;
+			const email = document.getElementById('emailaddress').value;
+			const pw = document.getElementById('password').value;
+			const number = document.getElementById('mobilenumber').value;
+			const cityy = document.getElementById('city').value;
+            const state = document.getElementById('state').value;
+
+            localStorage.setItem("userName",name);
+            localStorage.setItem("userFather",father);
+            localStorage.setItem("userMother",mother);
+			localStorage.setItem("userClass",classs);
+			localStorage.setItem("userEnrollment",enrollment);
+			localStorage.setItem("userroll",roll)
+			localStorage.setItem("userdob",dob);
+			localStorage.setItem("userEmail",email);
+			localStorage.setItem("userPassword",pw);
+			localStorage.setItem("userNumber",number);
+			localStorage.setItem("userCity",cityy);
+			localStorage.setItem("userState",state)
+
+			window.location.href="loginPage.html";
+  
+		}
+	</Script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Marks Entry</title>
+	<link rel="stylesheet" href="loginPage.css">
+</head>
+<body>
+	
+	<div class="wrapper">
+		<div class="page-title">Marks Entry</div>
+
+		<div class="card">
+			<h2>Enter Subject Marks</h2>
+			<p id="studentInfo" style="color: rgb(5, 90, 119); font-weight: 600; margin-bottom: 15px;"></p>
+
+			<div class="form-group">
+				<label for="math">Mathematics (Out of 100)</label>
+				<input type="number" id="math" min="0" max="100" placeholder="Enter Mathematics Marks">
+			</div>
+
+			<div class="form-group">
+				<label for="science">Science (Out of 100)</label>
+				<input type="number" id="science" min="0" max="100" placeholder="Enter Science Marks">
+			</div>
+
+			<div class="form-group">
+				<label for="english">English (Out of 100)</label>
+				<input type="number" id="english" min="0" max="100" placeholder="Enter English Marks">
+			</div>
+
+			<div class="form-group">
+				<label for="computer">Computer Science (Out of 100)</label>
+				<input type="number" id="computer" min="0" max="100" placeholder="Enter Computer Marks">
+			</div>
+
+			<div class="form-group">
+				<label for="social">Social Studies (Out of 100)</label>
+				<input type="number" id="social" min="0" max="100" placeholder="Enter Social Studies Marks">
+			</div>
+            
+			<div>
+				<button onclick="saveMarks()" class="btn">Generate Marksheet</button>
+			</div>
+
+			<p id="message"></p>
+		</div>
+	</div>
+
+	<script>
+		// Check if user is logged in, otherwise redirect back to loginPage.html
+		window.onload = function() {
+			const isLoggedIn = localStorage.getItem("isloggedin");
+			if (isLoggedIn !== "true") {
+				window.location.href = "loginPage.html";
+				return;
+			}
+
+			// Display logged-in student's name and roll number
+			const name = localStorage.getItem("userName") || "Student";
+			const roll = localStorage.getItem("userroll") || "N/A";
+			document.getElementById("studentInfo").innerText = "Student: " + name + " | Roll No: " + roll;
+		};
+
+		function saveMarks() {
+			const mathVal = document.getElementById('math').value;
+			const scienceVal = document.getElementById('science').value;
+			const englishVal = document.getElementById('english').value;
+			const computerVal = document.getElementById('computer').value;
+			const socialVal = document.getElementById('social').value;
+			const msg = document.getElementById('message');
+
+			// Check for empty fields
+			if (mathVal === "" || scienceVal === "" || englishVal === "" || computerVal === "" || socialVal === "") {
+				msg.innerText = "Please enter marks for all 5 subjects.";
+				msg.style.color = "red"; 
+				return;
+			}
+
+			const math = Number(mathVal);
+			const science = Number(scienceVal);
+			const english = Number(englishVal);
+			const computer = Number(computerVal);
+			const social = Number(socialVal);
+
+			// Check valid range (0 to 100)
+			if (
+				math < 0 || math > 100 ||
+				science < 0 || science > 100 ||
+				english < 0 || english > 100 ||
+				computer < 0 || computer > 100 ||
+				social < 0 || social > 100
+			) {
+				msg.innerText = "Marks must be between 0 and 100.";
+				msg.style.color = "red";
+				return;
+			}
+
+			// Calculate Total, Percentage, and Pass/Fail (33 passing marks per subject)
+			const total = math + science + english + computer + social;
+			const percentage = ((total / 500) * 100).toFixed(2);
+			const result = (math >= 33 && science >= 33 && english >= 33 && computer >= 33 && social >= 33) ? "PASS" : "FAIL";
+
+			// Save to localStorage
+			localStorage.setItem("marksMath", math);
+			localStorage.setItem("marksScience", science);
+			localStorage.setItem("marksEnglish", english);
+			localStorage.setItem("marksComputer", computer);
+			localStorage.setItem("marksSocial", social);
+			localStorage.setItem("totalMarks", total);
+			localStorage.setItem("percentage", percentage);
+			localStorage.setItem("resultStatus", result);
+
+			msg.innerText = "Marks Saved! Loading Marksheet...";
+			msg.style.color = "green";
+
+			setTimeout(function() {
+				window.location.href = "marksheet.html";
+			}, 1000);
+		}
+	</script>
+
+</body>
+</html>

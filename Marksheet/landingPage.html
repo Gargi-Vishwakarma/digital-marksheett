@@ -1,0 +1,137 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Landing Page</title>
+	<link rel="stylesheet" href="landingPage.css">
+</head>
+<body>
+    <div class="wrapper">
+	    <div class="header">
+            <a href="loginPage.html" class="login-btn">Login</a>
+	    </div>
+		<div class="homepage">
+            <div class="para">
+				Hello guys!
+				Here you will get your Marksheet .
+				You just have to register your details and marks or if you registered then do login.
+			</div>
+		</div>
+	</div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Student Portal - Home</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: Arial, sans-serif;
+		}
+
+		body {
+			background-color: rgb(231, 247, 253);
+			color: #333;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		/* Header with top-right Login button */
+		.header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 18px 40px;
+			background-color: white;
+			box-shadow: 0 2px 8px rgba(15, 165, 234, 0.15);
+		}
+
+		.logo {
+			font-size: 22px;
+			font-weight: 700;
+			color: rgb(5, 90, 119);
+		}
+
+		.login-btn {
+			text-decoration: none;
+			background-color: rgb(15, 165, 234);
+			color: white;
+			padding: 10px 24px;
+			border-radius: 4px;
+			font-size: 16px;
+			font-weight: 600;
+			transition: background-color 0.2s ease;
+		}
+
+		.login-btn:hover {
+			background-color: rgb(10, 140, 200);
+		}
+
+		/* Centered Body Section */
+		.main-content {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			padding: 20px;
+		}
+
+		.main-content h1 {
+			font-size: 38px;
+			color: rgb(5, 90, 119);
+			margin-bottom: 15px;
+		}
+
+		.main-content p {
+			max-width: 600px;
+			font-size: 18px;
+			line-height: 1.6;
+			color: rgb(67, 52, 52);
+			margin-bottom: 25px;
+		}
+
+		.cta-btn {
+			text-decoration: none;
+			background-color: rgb(5, 90, 119);
+			color: white;
+			padding: 12px 28px;
+			border-radius: 4px;
+			font-size: 16px;
+			font-weight: 600;
+		}
+
+		.cta-btn:hover {
+			background-color: rgb(3, 68, 90);
+		}
+	</style>
+</head>
+<body>
+
+	<!-- Header -->
+	<header class="header">
+		<div class="logo">Student Portal</div>
+		<a href="loginPage.html" class="login-btn">Login</a>
+	</header>
+
+	<!-- Body Content -->
+	<main class="main-content">
+		<h1>Welcome to the Student Marksheet Portal</h1>
+		<p>
+			Access your academic profile, verify your enrollment details, and view your official marksheet online in one place. Click the login button to get started.
+		</p>
+		<!-- <a href="loginPage.html" class="cta-btn">View My Marksheet</a> -->
+	</main>
+
+</body>
+</html>

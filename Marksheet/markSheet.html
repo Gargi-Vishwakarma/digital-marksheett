@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Student Marksheet</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			font-family: Arial, sans-serif;
+		}
+
+		body {
+			background-color: rgb(231, 247, 253);
+			margin: 0;
+			padding: 30px 15px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 100vh;
+		}
+
+		.marksheet-container {
+			background-color: white;
+			width: 100%;
+			max-width: 750px;
+			padding: 35px;
+			border-radius: 8px;
+			box-shadow: 0 4px 15px rgba(15, 165, 234, 0.25);
+			border: 2px solid rgb(5, 90, 119);
+		}
+
+		.header-section {
+			text-align: center;
+			border-bottom: 2px solid rgb(15, 165, 234);
+			padding-bottom: 15px;
+			margin-bottom: 20px;
+		}
+
+		.header-section h1 {
+			margin: 0;
+			color: rgb(5, 90, 119);
+			font-size: 28px;
+			text-transform: uppercase;
+		}
+
+		.header-section p {
+			margin: 5px 0 0;
+			color: rgb(2, 92, 188);
+			font-weight: 600;
+		}
+
+		/* Student Details Grid */
+		.student-details {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px 25px;
+			margin-bottom: 25px;
+			font-size: 15px;
+		}
+
+		.detail-row span.label {
+			font-weight: 700;
+			color: rgb(5, 90, 119);
+		}
+
+		.detail-row span.val {
+			color: #333;
+		}
+
+		/* Marks Table */
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-bottom: 25px;
+		}
+
+		th, td {
+			border: 1px solid #cbd5e1;
+			padding: 12px;
+			text-align: center;
+			font-size: 15px;
+		}
+
+		th {
+			background-color: rgb(5, 90, 119);
+			color: white;
+		}
+
+		td.subject-name {
+			text-align: left;
+			font-weight: 600;
+			color: #222;
+		}
+
+		.summary-row {
+			background-color: rgb(231, 247, 253);
+			font-weight: 700;
+		}
+
+		/* Result Footer */
+		.result-box {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background-color: #f8fafc;
+			padding: 15px 20px;
+			border-radius: 6px;
+			border: 1px solid #e2e8f0;
+			margin-bottom: 25px;
+			font-size: 16px;
+			font-weight: 700;
+		}
+
+		.pass-badge {
+			color: green;
+			font-size: 18px;
+		}
+
+		.fail-badge {
+			color: red;
+			font-size: 18px;
+		}
+
+		/* Action Buttons */
+		.actions {
+			display: flex;
+			gap: 15px;
+			justify-content: center;
+		}
+
+		.btn {
+			padding: 12px 24px;
+			border: none;
+			border-radius: 4px;
+			font-size: 15px;
+			font-weight: 600;
+			cursor: pointer;
+			color: white;
+		}
+
+		.btn-print {
+			background-color: rgb(15, 165, 234);
+		}
+
+		.btn-print:hover {
+			background-color: rgb(10, 140, 200);
+		}
+
+		.btn-edit {
+			background-color: rgb(5, 90, 119);
+		}
+
+		.btn-logout {
+			background-color: rgb(212, 4, 4);
+		}
+
+		.btn-logout:hover {
+			background-color: rgb(180, 15, 15);
+		}
+
+		/* Hide buttons when printing */
+		@media print {
+			body {
+				background-color: white;
+				padding: 0;
+			}
+			.marksheet-container {
+				box-shadow: none;
+			}
+			.actions {
+				display: none;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<div class="marksheet-container">
+		<div class="header-section">
+			<h1>Statement of Marks</h1>
+			<p>Academic Examination Result</p>
+		</div>
+
+		<!-- Student Registration Details -->
+		<div class="student-details">
+			<div class="detail-row"><span class="label">Student Name: </span><span class="val" id="mName"></span></div>
+			<div class="detail-row"><span class="label">Roll Number: </span><span class="val" id="mRoll"></span></div>
+			<div class="detail-row"><span class="label">Father's Name: </span><span class="val" id="mFather"></span></div>
+			<div class="detail-row"><span class="label">Enrollment No: </span><span class="val" id="mEnroll"></span></div>
+			<div class="detail-row"><span class="label">Mother's Name: </span><span class="val" id="mMother"></span></div>
+			<div class="detail-row"><span class="label">Class: </span><span class="val" id="mClass"></span></div>
+			<div class="detail-row"><span class="label">Date of Birth: </span><span class="val" id="mDob"></span></div>
+			<div class="detail-row"><span class="label">City / State: </span><span class="val" id="mLocation"></span></div>
+		</div>
+
+		<!-- Subject Marks Table -->
+		<table>
+			<thead>
+				<tr>
+					<th>Subject</th>
+					<th>Max Marks</th>
+					<th>Min Passing</th>
+					<th>Marks Obtained</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td class="subject-name">Mathematics</td>
+					<td>100</td>
+					<td>33</td>
+					<td id="subMath"></td>
+					<td id="statusMath"></td>
+				</tr>
+				<tr>
+					<td class="subject-name">Science</td>
+					<td>100</td>
+					<td>33</td>
+					<td id="subScience"></td>
+					<td id="statusScience"></td>
+				</tr>
+				<tr>
+					<td class="subject-name">English</td>
+					<td>100</td>
+					<td>33</td>
+					<td id="subEnglish"></td>
+					<td id="statusEnglish"></td>
+				</tr>
+				<tr>
+					<td class="subject-name">Computer Science</td>
+					<td>100</td>
+					<td>33</td>
+					<td id="subComputer"></td>
+					<td id="statusComputer"></td>
+				</tr>
+				<tr>
+					<td class="subject-name">Social Studies</td>
+					<td>100</td>
+					<td>33</td>
+					<td id="subSocial"></td>
+					<td id="statusSocial"></td>
+				</tr>
+				<tr class="summary-row">
+					<td class="subject-name">Grand Total</td>
+					<td>500</td>
+					<td>165</td>
+					<td id="mTotal"></td>
+					<td>-</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<!-- Percentage & Final Result -->
+		<div class="result-box">
+			<div>Percentage: <span id="mPercent" style="color: rgb(2, 92, 188);"></span></div>
+			<div>Final Result: <span id="mResult"></span></div>
+		</div>
+
+		<!-- Action Buttons -->
+		<div class="actions">
+			<button onclick="window.print()" class="btn btn-print">Print Marksheet</button>
+			<button onclick="editMarks()" class="btn btn-edit">Edit Marks</button>
+			<button onclick="logoutUser()" class="btn btn-logout">Logout</button>
+		</div>
+	</div>
+
+	<script>
+		window.onload = function() {
+			// Redirect to login if not logged in
+			if (localStorage.getItem("isloggedin") !== "true") {
+				window.location.href = "loginPage.html";
+				return;
+			}
+
+			// Load Student Info from localStorage
+			document.getElementById("mName").innerText = localStorage.getItem("userName") || "-";
+			document.getElementById("mFather").innerText = localStorage.getItem("userFather") || "-";
+			document.getElementById("mMother").innerText = localStorage.getItem("userMother") || "-";
+			document.getElementById("mClass").innerText = localStorage.getItem("userClass") || "-";
+			document.getElementById("mEnroll").innerText = localStorage.getItem("userEnrollment") || "-";
+			document.getElementById("mRoll").innerText = localStorage.getItem("userroll") || "-";
+			document.getElementById("mDob").innerText = localStorage.getItem("userdob") || "-";
+			
+			const city = localStorage.getItem("userCity") || "";
+			const state = localStorage.getItem("userState") || "";
+			document.getElementById("mLocation").innerText = city + (state ? ", " + state : "");
+
+			// Load Subject Marks
+			const math = Number(localStorage.getItem("marksMath") || 0);
+			const science = Number(localStorage.getItem("marksScience") || 0);
+			const english = Number(localStorage.getItem("marksEnglish") || 0);
+			const computer = Number(localStorage.getItem("marksComputer") || 0);
+			const social = Number(localStorage.getItem("marksSocial") || 0);
+
+			document.getElementById("subMath").innerText = math;
+			document.getElementById("statusMath").innerText = math >= 33 ? "Pass" : "Fail";
+
+			document.getElementById("subScience").innerText = science;
+			document.getElementById("statusScience").innerText = science >= 33 ? "Pass" : "Fail";
+
+			document.getElementById("subEnglish").innerText = english;
+			document.getElementById("statusEnglish").innerText = english >= 33 ? "Pass" : "Fail";
+
+			document.getElementById("subComputer").innerText = computer;
+			document.getElementById("statusComputer").innerText = computer >= 33 ? "Pass" : "Fail";
+
+			document.getElementById("subSocial").innerText = social;
+			document.getElementById("statusSocial").innerText = social >= 33 ? "Pass" : "Fail";
+
+			// Load Totals & Result
+			document.getElementById("mTotal").innerText = localStorage.getItem("totalMarks") || "0";
+			document.getElementById("mPercent").innerText = (localStorage.getItem("percentage") || "0") + "%";
+
+			const resultStatus = localStorage.getItem("resultStatus") || "FAIL";
+			const resultEl = document.getElementById("mResult");
+			resultEl.innerText = resultStatus;
+			resultEl.className = resultStatus === "PASS" ? "pass-badge" : "fail-badge";
+		};
+
+		function editMarks() {
+			window.location.href = "marksRegistration.html";
+		}
+
+		function logoutUser() {
+			localStorage.removeItem("isloggedin");
+			window.location.href = "index.html";
+		}
+	</script>
+
+</body>
+</html>
+
+
+
